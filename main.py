@@ -3,6 +3,9 @@ import random # ランダムデータ作成のためのライブラリ
 
 app = Flask(__name__)
 
+# 接待モード用: プレイヤーの手に対して「負ける手」
+LOSING_HAND = {"rock": "scissor", "scissor": "paper", "paper": "rock"}
+
 # 1. プロジェクトのトップ（じゃんけんアプリや、課題のアプリへのリンクを配置するだけ）
 @app.route('/')
 def index():
@@ -30,8 +33,21 @@ def janken_play():
     # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
 
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # <input type="checkbox" id="is_settai" name="is_settai" value="on">
+    # チェックが入っているときだけ "on" が送られ、外れているときはデータ自体が来ない(None)
+    is_settai = bool(request.form.get("is_settai"))
+
+    if is_settai:
+        # 接待モード: 後出し(未選択)でもグーを出したことにして、CPUは必ず負ける
+        if hand is None:
+            hand = "rock"
+        cpu = LOSING_HAND[hand]
+    else:
+        # リストの中からランダムに選ぶ
+        cpu = random.choice(["rock", "scissor", "paper"])
+
+    # プレイヤーが勝ったかどうか(勝ったときだけ結果メッセージを赤くする)
+    is_win = False
 
     # じゃんけん処理
     if hand == cpu:
@@ -40,16 +56,19 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -60,7 +79,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 
 if __name__ == '__main__':
