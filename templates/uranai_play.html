@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星読みの館 - 占い結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body class="uranai">
+  <main class="card">
+    <p class="eyebrow">
+      {% if is_error %}もう一度お試しください{% else %}{{ name }} さんの今日の運勢{% endif %}
+    </p>
+    <h1>星読みの館</h1>
+
+    <div class="result rank-{{ rank }}{% if is_error %} error{% endif %}">
+      <p class="label">{{ label }}</p>
+      <p class="meter" role="img" aria-label="5段階中 {{ rank }}">
+        {% for i in range(1, 6) %}<span class="dot{% if i <= rank %} on{% endif %}"></span>{% endfor %}
+      </p>
+      <p class="score">5段階中 <strong>{{ rank }}</strong></p>
+      <p class="message">{{ message }}</p>
+    </div>
+
+    <p class="actions">
+      <a class="button" href="/uranai">もう一度占う</a>
+      <a class="button sub" href="/">トップへ戻る</a>
+    </p>
+  </main>
+</body>
+</html>
