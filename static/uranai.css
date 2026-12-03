@@ -1,0 +1,205 @@
+/* 占いアプリ「星読みの館」: 夜空をイメージしたデザイン */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --night-top: #1b1446;
+  --night-bottom: #4b2a72;
+  --gold: #f6d365;
+  --gold-deep: #e0a526;
+  --ink: #2a2250;
+  font-size: 18px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', 'Segoe UI', Roboto, sans-serif;
+}
+
+body.uranai {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, .9) 0 1px, transparent 2px),
+    radial-gradient(circle at 80% 15%, rgba(255, 255, 255, .8) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 65% 70%, rgba(255, 255, 255, .7) 0 1px, transparent 2px),
+    radial-gradient(circle at 30% 85%, rgba(255, 255, 255, .8) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 90% 55%, rgba(255, 255, 255, .6) 0 1px, transparent 2px),
+    linear-gradient(to bottom, var(--night-top), var(--night-bottom));
+}
+
+.card {
+  width: min(92vw, 460px);
+  padding: 2rem 1.75rem 1.75rem;
+  text-align: center;
+  background: #fffdf6;
+  border-radius: 1.25rem;
+  border-top: 6px solid var(--gold);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .55);
+}
+
+.eyebrow {
+  font-size: .75rem;
+  letter-spacing: .12em;
+  color: #7a6aa8;
+}
+
+h1 {
+  margin: .25rem 0 1.5rem;
+  font-size: 1.7rem;
+  letter-spacing: .2em;
+  color: var(--night-top);
+}
+
+/* 入力フォーム */
+.field {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.field label {
+  display: block;
+  margin-bottom: .3rem;
+  font-size: .8rem;
+  font-weight: bold;
+  color: #5b4b8a;
+}
+
+.field input {
+  width: 100%;
+  padding: .6rem .8rem;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid #d9d0f0;
+  border-radius: .6rem;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 3px rgba(246, 211, 101, .45);
+}
+
+button,
+.button {
+  display: inline-block;
+  width: 100%;
+  padding: .7rem 1rem;
+  font: inherit;
+  font-weight: bold;
+  letter-spacing: .3em;
+  text-align: center;
+  text-decoration: none;
+  color: var(--night-top);
+  background: linear-gradient(to bottom, var(--gold), var(--gold-deep));
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #b9821a;
+  transition: transform .1s, box-shadow .1s;
+}
+
+button:hover,
+.button:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b9821a;
+}
+
+.back {
+  margin-top: 1.25rem;
+  font-size: .8rem;
+}
+
+.back a,
+.actions .sub {
+  color: #7a6aa8;
+}
+
+/* 占い結果 */
+.result {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1rem;
+  border-radius: 1rem;
+  background: #f4f0ff;
+}
+
+.result .label {
+  font-size: 2.6rem;
+  font-weight: bold;
+  letter-spacing: .15em;
+  color: var(--night-top);
+}
+
+/* 5段階のメーター(丸が点灯する) */
+.meter {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  margin: .75rem 0 .25rem;
+}
+
+.dot {
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #d9d0f0;
+}
+
+.dot.on {
+  background: radial-gradient(circle at 35% 35%, #fff6c8, var(--gold) 55%, var(--gold-deep));
+  box-shadow: 0 0 10px rgba(246, 211, 101, .9);
+}
+
+.score {
+  font-size: .8rem;
+  color: #7a6aa8;
+}
+
+.score strong {
+  font-size: 1.1rem;
+  color: var(--night-top);
+}
+
+.message {
+  margin-top: 1rem;
+  line-height: 1.7;
+  text-wrap: balance;
+}
+
+/* 運勢ごとに色味を変える */
+.rank-5 { background: #fff1c9; }
+.rank-4 { background: #ffe9dc; }
+.rank-3 { background: #e6f4ea; }
+.rank-2 { background: #e3eefc; }
+.rank-1 { background: #ece8f5; }
+
+.result.error {
+  background: #fdeaea;
+  border: 2px dashed #e08b8b;
+}
+
+.result.error .label {
+  font-size: 1.6rem;
+  color: #b23a3a;
+}
+
+.result.error .dot.on {
+  background: #e08b8b;
+  box-shadow: none;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.actions .sub {
+  background: transparent;
+  box-shadow: none;
+  letter-spacing: .1em;
+  font-weight: normal;
+}
